@@ -69,6 +69,7 @@ public class FasilitasFrame extends javax.swing.JFrame {
         btnEdit = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle(". I Wayan Ari Putra 2501020035, I Made Aldi Wira Kusuma 2501020011");
         setPreferredSize(new java.awt.Dimension(930, 432));
 
         jPanel1.setBackground(new java.awt.Color(102, 102, 102));

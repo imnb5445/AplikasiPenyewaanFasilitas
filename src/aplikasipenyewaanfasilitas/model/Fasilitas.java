@@ -11,6 +11,9 @@ import java.math.BigDecimal;
  *
  * @author iwaya
  */
+//I Wayan Ari Putra 2501020035
+//I Made Aldi Wira Kusuma 2501020011
+
 public abstract class  Fasilitas {
     protected int id;
     protected String nama;

@@ -17,6 +17,9 @@ import java.util.List;
  *
  * @author iwaya
  */
+
+//I Wayan Ari Putra 2501020035
+//I Made Aldi Wira Kusuma 2501020011
 public class BookingService {
     private final BookingDAO dao = new BookingDAO();
     private final FasilitasDAO fasilitasDao = new FasilitasDAO();

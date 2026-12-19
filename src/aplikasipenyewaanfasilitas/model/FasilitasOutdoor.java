@@ -11,6 +11,9 @@ import java.math.BigDecimal;
  *
  * @author iwaya
  */
+
+//I Wayan Ari Putra 2501020035
+//I Made Aldi Wira Kusuma 2501020011
 public class FasilitasOutdoor extends Fasilitas{
     public FasilitasOutdoor(int id, String nama, BigDecimal tarifPerJam) throws BookingValidationException {
         super(id, nama, tarifPerJam);

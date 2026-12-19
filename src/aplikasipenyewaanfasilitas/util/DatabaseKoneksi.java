@@ -12,6 +12,9 @@ import java.sql.SQLException;
  *
  * @author iwaya
  */
+
+//I Wayan Ari Putra 2501020035
+//I Made Aldi Wira Kusuma 2501020011
 public class DatabaseKoneksi {
      private static Connection koneksi; 
     

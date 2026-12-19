@@ -16,6 +16,9 @@ import java.time.temporal.ChronoUnit;
  *
  * @author iwaya
  */
+
+//I Wayan Ari Putra 2501020035
+//I Made Aldi Wira Kusuma 2501020011
 public class Booking {
     private int id;
     private final Pelanggan pelanggan;

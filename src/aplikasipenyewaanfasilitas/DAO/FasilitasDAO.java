@@ -17,6 +17,9 @@ import java.util.List;
  *
  * @author iwaya
  */
+
+//I Wayan Ari Putra 2501020035
+//I Made Aldi Wira Kusuma 2501020011
 public class FasilitasDAO {
        public List<Fasilitas> getAll(Connection conn) throws SQLException, BookingValidationException {
         List<Fasilitas> list = new ArrayList<>();

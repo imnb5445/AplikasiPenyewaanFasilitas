@@ -18,6 +18,9 @@ import java.sql.*;
  *
  * @author iwaya
  */
+
+//I Wayan Ari Putra 2501020035
+//I Made Aldi Wira Kusuma 2501020011
 public class FasilitasService {
     private final FasilitasDAO dao = new FasilitasDAO();
 

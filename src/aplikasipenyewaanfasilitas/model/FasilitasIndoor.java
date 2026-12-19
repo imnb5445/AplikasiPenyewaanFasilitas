@@ -11,6 +11,9 @@ import java.math.BigDecimal;
  *
  * @author iwaya
  */
+
+//I Wayan Ari Putra 2501020035
+//I Made Aldi Wira Kusuma 2501020011
 public class FasilitasIndoor extends Fasilitas  {
      private static final BigDecimal BIAYA_AC_PER_JAM = new BigDecimal("15000");
 

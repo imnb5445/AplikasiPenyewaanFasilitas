@@ -17,6 +17,10 @@ import javax.swing.JOptionPane;
  *
  * @author iwaya
  */
+
+//I Wayan Ari Putra 2501020035
+//I Made Aldi Wira Kusuma 2501020011
+
 public class BookingInputDialog extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(BookingInputDialog.class.getName());

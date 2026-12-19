@@ -14,6 +14,9 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author iwaya
  */
+
+//I Wayan Ari Putra 2501020035
+//I Made Aldi Wira Kusuma 2501020011
 public class BookingFrame extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(BookingFrame.class.getName());
@@ -81,6 +84,7 @@ public class BookingFrame extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle(". I Wayan Ari Putra 2501020035, I Made Aldi Wira Kusuma 2501020011");
 
         jPanel1.setBackground(new java.awt.Color(102, 102, 102));
 
