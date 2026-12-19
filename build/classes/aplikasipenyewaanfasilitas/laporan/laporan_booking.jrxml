@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="laporan_booking" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+
+    <queryString>
+        <![CDATA[
+            SELECT b.id_booking, p.nama_pelanggan, f.nama_fasilitas, b.tanggal_main,
+                   CONCAT(TIME_FORMAT(b.jam_mulai, '%H:%i'), ' - ', TIME_FORMAT(b.jam_selesai, '%H:%i')) AS waktu_main,
+                   CASE 
+                       WHEN b.status IN ('SELESAI', 'BATAL') THEN b.status
+                       WHEN TIMESTAMP(b.tanggal_main, b.jam_selesai) < NOW() THEN 'SELESAI'
+                       ELSE 'TERJADWAL'
+                   END AS status_booking,
+                   b.total_biaya
+            FROM booking b
+            JOIN pelanggan p ON b.id_pelanggan = p.id_pelanggan
+            JOIN fasilitas f ON b.id_fasilitas = f.id_fasilitas
+            ORDER BY b.tanggal_main DESC, b.jam_mulai DESC
+        ]]>
+    </queryString>
+
+    <field name="id_booking" class="java.lang.Integer"/>
+    <field name="nama_pelanggan" class="java.lang.String"/>
+    <field name="nama_fasilitas" class="java.lang.String"/>
+    <field name="tanggal_main" class="java.sql.Date"/>
+    <field name="waktu_main" class="java.lang.String"/>
+    <field name="status_booking" class="java.lang.String"/>
+    <field name="total_biaya" class="java.math.BigDecimal"/>
+
+    <title>
+        <band height="45">
+            <staticText>
+                <reportElement x="0" y="10" width="555" height="25"/>
+                <textElement textAlignment="Center">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LAPORAN TRANSAKSI BOOKING FASILITAS]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="25">
+            <staticText><reportElement x="0" y="0" width="30" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[ID]]></text></staticText>
+            <staticText><reportElement x="30" y="0" width="105" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Pelanggan]]></text></staticText>
+            <staticText><reportElement x="135" y="0" width="110" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Fasilitas]]></text></staticText>
+            <staticText><reportElement x="245" y="0" width="75" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Tanggal]]></text></staticText>
+            <staticText><reportElement x="320" y="0" width="80" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Waktu]]></text></staticText>
+            <staticText><reportElement x="400" y="0" width="75" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Status]]></text></staticText>
+            <staticText><reportElement x="475" y="0" width="80" height="20"/><textElement><font isBold="true"/></textElement><text><![CDATA[Total]]></text></staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22">
+            <textField><reportElement x="0" y="0" width="30" height="20"/><textFieldExpression><![CDATA[$F{id_booking}]]></textFieldExpression></textField>
+            <textField><reportElement x="30" y="0" width="105" height="20"/><textFieldExpression><![CDATA[$F{nama_pelanggan}]]></textFieldExpression></textField>
+            <textField><reportElement x="135" y="0" width="110" height="20"/><textFieldExpression><![CDATA[$F{nama_fasilitas}]]></textFieldExpression></textField>
+            <textField pattern="yyyy-MM-dd"><reportElement x="245" y="0" width="75" height="20"/><textFieldExpression><![CDATA[$F{tanggal_main}]]></textFieldExpression></textField>
+            <textField><reportElement x="320" y="0" width="80" height="20"/><textFieldExpression><![CDATA[$F{waktu_main}]]></textFieldExpression></textField>
+            <textField><reportElement x="400" y="0" width="75" height="20"/><textFieldExpression><![CDATA[$F{status_booking}]]></textFieldExpression></textField>
+            <textField pattern="#,##0"><reportElement x="475" y="0" width="80" height="20"/><textFieldExpression><![CDATA[$F{total_biaya}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+</jasperReport>
