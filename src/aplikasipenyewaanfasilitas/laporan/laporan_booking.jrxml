@@ -4,6 +4,9 @@
               xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
               name="laporan_booking" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
 
+    <parameter name="TGL_MULAI" class="java.sql.Date"/>
+    <parameter name="TGL_AKHIR" class="java.sql.Date"/>
+    
     <queryString>
         <![CDATA[
             SELECT b.id_booking, p.nama_pelanggan, f.nama_fasilitas, b.tanggal_main,
@@ -17,6 +20,7 @@
             FROM booking b
             JOIN pelanggan p ON b.id_pelanggan = p.id_pelanggan
             JOIN fasilitas f ON b.id_fasilitas = f.id_fasilitas
+            WHERE b.tanggal_main BETWEEN $P{TGL_MULAI} AND $P{TGL_AKHIR}
             ORDER BY b.tanggal_main DESC, b.jam_mulai DESC
         ]]>
     </queryString>
