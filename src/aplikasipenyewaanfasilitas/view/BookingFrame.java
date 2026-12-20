@@ -29,6 +29,9 @@ public class BookingFrame extends javax.swing.JFrame {
     public BookingFrame() {
         initComponents();
         
+        txtDariTanggal.setText(java.time.LocalDate.now().withDayOfMonth(1).toString());
+        txtSampaiTanggal.setText(java.time.LocalDate.now().toString());
+        
         tblLaporan.setRowHeight(32);
         tblLaporan.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 13));
         tblLaporan.getTableHeader().setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
