@@ -193,11 +193,12 @@ public class FasilitasFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Pilih baris booking di tabel yang ingin dihapus!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        
+        int idFasilitas = Integer.parseInt(tblFasilitas.getValueAt(row, 0).toString());
+         
         int confirm = JOptionPane.showConfirmDialog(this, "Yakin ingin menghapus fasilitas ini?", "Konfirmasi", JOptionPane.YES_NO_OPTION);
         if (confirm == JOptionPane.YES_OPTION) {
             try {
-                service.hapusFasilitas(row);
+                service.hapusFasilitas(idFasilitas);
                 JOptionPane.showMessageDialog(this, "Fasilitas berhasil dihapus!");
                 muatTabel();
             } catch (BookingValidationException ex) {
